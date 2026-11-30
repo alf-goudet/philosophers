@@ -6,11 +6,13 @@
 /*   By: agoudet- <agoudet-@student.42urduliz.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 19:19:14 by agoudet-          #+#    #+#             */
-/*   Updated: 2026/11/27 20:12:42 by agoudet-         ###   ########.fr       */
+/*   Updated: 2026/11/27 20:21:44 by agoudet-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
+
+static void	take_forks_and_eat(t_philo *philo);
 
 static bool	simulation_is_running(t_data *data)
 {
