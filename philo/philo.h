@@ -6,7 +6,7 @@
 /*   By: agoudet- <agoudet-@student.42urduliz.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/23 16:14:01 by agoudet-          #+#    #+#             */
-/*   Updated: 2026/11/18 19:38:50 by agoudet-         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:10:07 by agoudet-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,5 +79,6 @@ void		*one_philo_routine(void *arg);
 void		*philo_monitor(void *arg);
 void		print_status(t_philo *philo, char *status);
 void		print_error(char *msg);
+bool		simulation_is_running(t_data *data);
 
 #endif
