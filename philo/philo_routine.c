@@ -6,15 +6,17 @@
 /*   By: agoudet- <agoudet-@student.42urduliz.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 19:19:14 by agoudet-          #+#    #+#             */
-/*   Updated: 2026/11/27 20:21:44 by agoudet-         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:12:03 by agoudet-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-static void	take_forks_and_eat(t_philo *philo);
+static void	take_forks(t_philo *philo);
 
-static bool	simulation_is_running(t_data *data)
+static void	eat(t_philo *philo);
+
+bool	simulation_is_running(t_data *data)
 {
 	pthread_mutex_lock(&data->state_lock);
 	if (data->running)
@@ -32,16 +34,21 @@ static bool	simulation_is_running(t_data *data)
 void	*philo_routine(void *arg)
 {
 	t_philo		*philo;
+	t_data		*data;
 	t_time_msec	time_to_sleep;
 
 	philo = (t_philo *)arg;
-	time_to_sleep = philo->data->time_to_sleep;
-	while (simulation_is_running(philo->data))
+	data = philo->data;
+	time_to_sleep = data->time_to_sleep;
+	while (simulation_is_running(data))
 	{
-		take_forks_and_eat(philo);
-		pthread_mutex_lock(&philo->data->state_lock);
+		take_forks(philo);
+		eat(philo);
+		pthread_mutex_lock(&data->state_lock);
 		philo->meals_eaten++;
-		pthread_mutex_unlock(&philo->data->state_lock);
+		pthread_mutex_unlock(&data->state_lock);
+		if (!simulation_is_running(data))
+			break ;
 		print_status(philo, "is sleeping");
 		ft_usleep(time_to_sleep);
 		print_status(philo, "is thinking");
@@ -55,18 +62,36 @@ void	*philo_routine(void *arg)
 // so that odd-numbered philosophers start taking forks first, preventing
 // deadlocks due to circular wait.
 
-static void	take_forks_and_eat(t_philo *philo)
+static void	take_forks(t_philo *philo)
 {
-	const bool	id_is_even = philo->id % 2 == 0;
+	unsigned int	total_philos;
+	bool			id_is_even;
+
+	total_philos = philo->data->number_of_philosophers;
+	id_is_even = philo->id % 2 == 0;
+	if (id_is_even)
+		ft_usleep(10);
+	if (philo->id == total_philos)
+	{
+		pthread_mutex_lock(philo->right_fork);
+		print_status(philo, "has taken a fork");
+		pthread_mutex_lock(philo->left_fork);
+		print_status(philo, "has taken a fork");		
+	}
+	else
+	{
+		pthread_mutex_lock(philo->left_fork);
+		print_status(philo, "has taken a fork");
+		pthread_mutex_lock(philo->right_fork);
+		print_status(philo, "has taken a fork");
+	}
+}
+
+static void	eat(t_philo *philo)
+{
 	t_time_msec	time_to_eat;
 
 	time_to_eat = philo->data->time_to_eat;
-	if (id_is_even)
-		ft_usleep(10);
-	pthread_mutex_lock(philo->left_fork);
-	print_status(philo, "has taken a fork");
-	pthread_mutex_lock(philo->right_fork);
-	print_status(philo, "has taken a fork");
 	pthread_mutex_lock(&philo->data->state_lock);
 	philo->last_meal_time = get_time_in_ms();
 	pthread_mutex_unlock(&philo->data->state_lock);
@@ -81,16 +106,13 @@ void	*one_philo_routine(void *arg)
 {
 	t_data		*data;
 	t_philo		*philo;
-	t_time_msec	current;
 
 	data = (t_data *)arg;
 	philo = &data->philos[0];
-	current = 0;
 	pthread_mutex_lock(philo->left_fork);
-	printf("%zd %d has taken a fork\n", current, philo->id);
+	print_status(philo, "has taken a fork");
 	ft_usleep(data->time_to_die);
-	current = get_time_in_ms() - data->start;
-	printf("%zd %d died\n", current, philo->id);
+	print_status(philo, "died");
 	pthread_mutex_unlock(philo->left_fork);
 	return (NULL);
 }
