@@ -6,7 +6,7 @@
 /*   By: agoudet- <agoudet-@student.42urduliz.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/23 16:15:55 by agoudet-          #+#    #+#             */
-/*   Updated: 2026/11/10 21:34:55 by agoudet-         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:10:11 by agoudet-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,8 @@ void	print_status(t_philo *philo, char *status)
 	t_time_msec	current;
 
 	data = philo->data;
+	if (!simulation_is_running(data))
+		return ;
 	pthread_mutex_lock(&(data->print_lock));
 	current = get_time_in_ms() - data->start;
 	printf("%zd %d %s\n", current, philo->id, status);
