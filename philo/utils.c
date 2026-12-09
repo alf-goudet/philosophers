@@ -6,7 +6,7 @@
 /*   By: agoudet- <agoudet-@student.42urduliz.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/23 16:15:55 by agoudet-          #+#    #+#             */
-/*   Updated: 2026/12/02 13:10:11 by agoudet-         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:38:21 by agoudet-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	ft_usleep(size_t ms)
 	ssize_t				current_time;
 	size_t				start_time;
 	size_t				elapsed_time;
-	const suseconds_t	half_a_ms = 500;
+	const suseconds_t	one_ms = 1000;
 
 	current_time = get_time_in_ms();
 	if (current_time == -1)
@@ -55,7 +55,7 @@ int	ft_usleep(size_t ms)
 	elapsed_time = 0;
 	while (elapsed_time < ms)
 	{
-		check = usleep(half_a_ms);
+		check = usleep(one_ms);
 		if (check == -1)
 		{
 			print_error("usleep failed");
