@@ -6,7 +6,7 @@
 /*   By: agoudet- <agoudet-@student.42urduliz.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 19:19:14 by agoudet-          #+#    #+#             */
-/*   Updated: 2026/12/03 18:39:44 by agoudet-         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:29:30 by agoudet-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,8 @@ void	*philo_routine(void *arg)
 		print_status(philo, "is sleeping");
 		ft_usleep(time_to_sleep);
 		print_status(philo, "is thinking");
+		if (data->number_of_philosophers % 2 != 0)
+			ft_usleep(1);
 	}
 	return (NULL);
 }
