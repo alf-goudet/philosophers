@@ -6,7 +6,7 @@
 /*   By: agoudet- <agoudet-@student.42urduliz.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/23 19:19:14 by agoudet-          #+#    #+#             */
-/*   Updated: 2026/12/09 20:29:30 by agoudet-         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:16:35 by agoudet-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static void	take_forks(t_philo *philo)
 	total_philos = philo->data->number_of_philosophers;
 	id_is_even = philo->id % 2 == 0;
 	if (id_is_even)
-		ft_usleep(10);
+		ft_usleep(5);
 	if (philo->id == total_philos)
 	{
 		pthread_mutex_lock(philo->right_fork);
